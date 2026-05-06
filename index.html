@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>TheWorldSucks — Help & Support Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #2ECC71;
+      --green-dark: #27ae60;
+      --green-pale: #e8faf0;
+      --green-soft: #d1f5e4;
+      --text: #1a2e22;
+      --text-mid: #4a6357;
+      --text-light: #8aab98;
+      --white: #ffffff;
+      --shadow: 0 2px 16px rgba(46,204,113,0.10);
+      --shadow-hover: 0 8px 32px rgba(46,204,113,0.18);
+      --radius: 18px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f7fdf9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 60px;
+      color: var(--text);
+    }
+
+    /* ── decorative top bar ── */
+    .top-bar {
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #27ae60, #2ECC71, #a8edca, #2ECC71, #27ae60);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+    @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+    /* ── page container ── */
+    .container {
+      width: 100%;
+      max-width: 520px;
+      padding: 0 20px;
+    }
+
+    /* ── header ── */
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 44px 0 36px;
+      text-align: center;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin-bottom: 20px;
+    }
+    .avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2ECC71, #a8edca, #27ae60);
+      z-index: 0;
+      animation: spin 6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .avatar-wrap img {
+      position: relative;
+      z-index: 1;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+    }
+    .avatar-fallback {
+      position: relative;
+      z-index: 1;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--green-pale);
+      border: 3px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--green-pale);
+      color: var(--green-dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 10px;
+    }
+    .badge svg { width: 10px; height: 10px; }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    h1 span { color: var(--green); }
+
+    .tagline {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.65;
+      max-width: 320px;
+      font-weight: 500;
+    }
+
+    /* ── section label ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin: 28px 0 12px;
+      padding-left: 4px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    /* ── link cards ── */
+    .links { display: flex; flex-direction: column; gap: 10px; }
+
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      border: 1.5px solid transparent;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+      animation: fadeUp 0.5s ease both;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--green-soft);
+      background: #fcfffd;
+    }
+    .card:active { transform: translateY(0px); }
+
+    .card-icon {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--green-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.22s ease, transform 0.22s ease;
+    }
+    .card:hover .card-icon {
+      background: var(--green-soft);
+      transform: scale(1.08);
+    }
+    .card-icon svg { width: 22px; height: 22px; }
+
+    .card-body { flex: 1; min-width: 0; }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--text-mid);
+      font-weight: 500;
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-arrow {
+      flex-shrink: 0;
+      color: var(--text-light);
+      transition: color 0.22s ease, transform 0.22s ease;
+    }
+    .card:hover .card-arrow { color: var(--green); transform: translateX(3px); }
+
+    /* ── special: whish card ── */
+    .whish-card {
+      background: linear-gradient(135deg, #f0fdf6 0%, #e8faf0 100%);
+      border: 1.5px solid var(--green-soft);
+    }
+    .whish-card .card-icon { background: rgba(46,204,113,0.15); }
+    .whish-number {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--green-dark);
+      letter-spacing: 0.03em;
+      margin-top: 2px;
+    }
+    .whish-actions {
+      display: flex;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .whish-btn {
+      border: none;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 9px;
+      padding: 7px 11px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .whish-btn:active { transform: scale(0.96); }
+    .whish-btn-call {
+      background: var(--green);
+      color: #fff;
+    }
+    .whish-btn-call:hover { background: var(--green-dark); }
+    .whish-btn-copy {
+      background: var(--green-pale);
+      color: var(--green-dark);
+    }
+    .whish-btn-copy:hover { background: var(--green-soft); }
+
+    /* ── instagram gradient icon ── */
+    .ig-icon-wrap {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.22s ease, filter 0.22s ease;
+    }
+    .card:hover .ig-icon-wrap { transform: scale(1.08); filter: brightness(1.1); }
+    .ig-icon-wrap svg { width: 22px; height: 22px; }
+
+    /* ── social row ── */
+    .socials {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+      animation: fadeUp 0.5s ease both;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--white);
+      border: 1.5px solid #e4f5ec;
+      border-radius: 100px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-mid);
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(46,204,113,0.07);
+      transition: all 0.2s ease;
+    }
+    .social-btn svg { width: 16px; height: 16px; }
+    .social-btn:hover {
+      border-color: var(--green);
+      color: var(--green-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(46,204,113,0.15);
+    }
+
+    /* ── footer ── */
+    .footer {
+      margin-top: 44px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 500;
+      animation: fadeUp 0.5s ease both;
+    }
+    .footer a { color: var(--green); text-decoration: none; }
+    .footer span { display: block; margin-top: 4px; }
+
+    /* ── animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* stagger children */
+    .card:nth-child(1)  { animation-delay: 0.05s }
+    .card:nth-child(2)  { animation-delay: 0.10s }
+    .card:nth-child(3)  { animation-delay: 0.15s }
+    .card:nth-child(4)  { animation-delay: 0.20s }
+    .card:nth-child(5)  { animation-delay: 0.25s }
+    .card:nth-child(6)  { animation-delay: 0.30s }
+    .card:nth-child(7)  { animation-delay: 0.35s }
+    .card:nth-child(8)  { animation-delay: 0.40s }
+    .card:nth-child(9)  { animation-delay: 0.45s }
+    .card:nth-child(10) { animation-delay: 0.50s }
+    .card:nth-child(11) { animation-delay: 0.55s }
+    .card:nth-child(12) { animation-delay: 0.60s }
+    .social-btn:nth-child(1) { animation-delay: 0.65s }
+    .social-btn:nth-child(2) { animation-delay: 0.70s }
+    .social-btn:nth-child(3) { animation-delay: 0.75s }
+    .social-btn:nth-child(4) { animation-delay: 0.80s }
+
+    @media (min-width: 600px) {
+      h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<div class="container">
+
+  <!-- ── HEADER ── -->
+  <header class="header">
+    <div class="avatar-wrap">
+      <div class="avatar-fallback">🌍</div>
+    </div>
+    <div class="badge">
+      <!-- heart icon -->
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      Community Support
+    </div>
+    <h1>The World <span>Sucks</span></h1>
+    <p class="tagline">Surprising people with kindness — 100% of donations go directly to people in need, shown on video. Join us in making the world a little better. 🌱</p>
+  </header>
+
+  <!-- ── DONATE ── -->
+  <p class="section-label">💚 Donate &amp; Support</p>
+  <div class="links">
+
+    <a href="http://www.makeitbetterngo.org" target="_blank" rel="noopener" class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Donate to Lebanon 🇱🇧</div>
+        <div class="card-desc">100% of funds given on video · makeitbetterngo.org</div>
+      </div>
+      <div class="card-arrow">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+    </a>
+
+    <!-- Whish — phone number card, no external link -->
+    <div class="card whish-card" style="flex-wrap:wrap; gap:12px;">
+      <!-- Whish logo: green "W" wordmark style -->
+      <div class="card-icon" style="background:linear-gradient(135deg,#1db954,#27ae60); flex-shrink:0;">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="26" height="26">
+          <!-- Stylised W for Whish -->
+          <path d="M3 7 L8 25 L13 14 L16 20 L19 14 L24 25 L29 7" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="card-body" style="min-width:120px;">
+        <div class="card-title">Whish Money 🇱🇧</div>
+        <div class="whish-number">+961 71 004 116</div>
+      </div>
+      <div class="whish-actions">
+        <a href="tel:+96171004116" class="whish-btn whish-btn-call">
+          <!-- phone icon -->
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call
+        </a>
+        <button class="whish-btn whish-btn-copy"
+          onclick="navigator.clipboard.writeText('+96171004116');this.innerHTML='✓ Copied';setTimeout(()=>this.innerHTML='Copy',2000)">
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <a href="http://www.patreon.com/theworldsucksjordan" target="_blank" rel="noopener" class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="6"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Support Jordan 🇯🇴</div>
+        <div class="card-desc">100% of funds given on video · Patreon</div>
+      </div>
+      <div class="card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+    </a>
+
+    <a href="https://buymeacoffee.com/theworldsucks.sy" target="_blank" rel="noopener" class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Support Syria 🇸🇾</div>
+        <div class="card-desc">100% of funds given on video · Buy Me a Coffee</div>
+      </div>
+      <div class="card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+    </a>
+
+    <a href="https://www.buymeacoffee.com/theworldsucks.eg" target="_blank" rel="noopener" class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Support Egypt 🇪🇬</div>
+        <div class="card-desc">100% of funds given on video · Buy Me a Coffee</div>
+      </div>
+      <div class="card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+    </a>
+
+  </div>
+
+  <!-- ── VOLUNTEER ── -->
+  <p class="section-label">🤝 Volunteer</p>
+  <div class="links">
+
+    <a href="https://chat.whatsapp.com/Iq2LAqMEArPLBzN7pQXAU6" target="_blank" rel="noopener" class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Volunteer in Cairo 🇪🇬</div>
+        <div class="card-desc">Join our WhatsApp group &amp; help on the ground</div>
+      </div>
+      <div class="card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+    </a>
+
+    <a href="https://chat.whatsapp.com/Hxm3LoWChsoKnMq1OeA8QD" target="_blank" rel="noopener" class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Volunteer in Lebanon 🇱🇧</div>
+        <div class="card-desc">Join our WhatsApp group &amp; help on the ground</div>
+      </div>
+      <div class="card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+    </a>
+
+  </div>
+
+  <!-- ── FOLLOW ── -->
+  <p class="section-label">📲 Follow Us</p>
+  <div class="links">
+
+    <a href="https://youtube.com/channel/UCXDY4M3ivJ3hJgTLe-sVaSw" target="_blank" rel="noopener" class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
+          <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">YouTube</div>
+        <div class="card-desc">Subscribe for our surprise videos</div>
+      </div>
+      <div class="card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+    </a>
+
+    <a href="https://www.facebook.com/theworldsuckz.lb" target="_blank" rel="noopener" class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Facebook</div>
+        <div class="card-desc">theworldsuckz.lb</div>
+      </div>
+      <div class="card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+    </a>
+
+  </div>
+
+  <!-- ── INSTAGRAM ACCOUNTS ── -->
+  <p class="section-label">📸 Instagram Accounts</p>
+  <div class="links">
+
+    <a href="https://www.instagram.com/theworldsucks.lb" target="_blank" rel="noopener" class="card"
+       onclick="if(/Android|iPhone|iPad/i.test(navigator.userAgent)){window.location='instagram://user?username=theworldsucks.lb';return false;}">
+      <div class="ig-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Instagram — Lebanon 🇱🇧</div>
+        <div class="card-desc">@theworldsucks.lb</div>
+      </div>
+      <div class="card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+    </a>
+
+    <a href="https://www.instagram.com/theworldsucks.eg" target="_blank" rel="noopener" class="card"
+       onclick="if(/Android|iPhone|iPad/i.test(navigator.userAgent)){window.location='instagram://user?username=theworldsucks.eg';return false;}">
+      <div class="ig-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Instagram — Egypt 🇪🇬</div>
+        <div class="card-desc">@theworldsucks.eg</div>
+      </div>
+      <div class="card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+    </a>
+
+    <a href="https://www.instagram.com/theworldsucks.jordan" target="_blank" rel="noopener" class="card"
+       onclick="if(/Android|iPhone|iPad/i.test(navigator.userAgent)){window.location='instagram://user?username=theworldsucks.jordan';return false;}">
+      <div class="ig-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Instagram — Jordan 🇯🇴</div>
+        <div class="card-desc">@theworldsucks.jordan</div>
+      </div>
+      <div class="card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+    </a>
+
+    <a href="https://www.instagram.com/theworldsucks.sy" target="_blank" rel="noopener" class="card"
+       onclick="if(/Android|iPhone|iPad/i.test(navigator.userAgent)){window.location='instagram://user?username=theworldsucks.sy';return false;}">
+      <div class="ig-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Instagram — Syria 🇸🇾</div>
+        <div class="card-desc">@theworldsucks.sy</div>
+      </div>
+      <div class="card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+    </a>
+
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    
+    <span>Every share helps someone in need.</span>
+  <span>
+    Made with 💚 by 
+    <a href="https://instagram.com/webqora" target="_blank" rel="noopener">
+      Webqora
+    </a>
+  </span>
+</div>
+  </footer>
+
+</div>
+</body>
+</html>
